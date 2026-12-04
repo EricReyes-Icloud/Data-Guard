@@ -10,11 +10,9 @@
 
 - Habilidad demostrada: Aplicar reglas de negocio para validar datos antes de procesarlos o cargarlos a un sistema.
 
-### Opinion Personal
+### El problema a solucionar
 
-Esta es, personalmente, mi favorita de las tres.
-
-Y no necesariamente porque sea la más compleja, sino porque representa una necesidad que aparece en prácticamente cualquier empresa que maneje información proveniente de terceros.
+La idea representa una necesidad que aparece en prácticamente cualquier empresa que maneje información proveniente de terceros.
 
 El problema no es recibir información. El problema es confiar en ella sin verificarla.
 
@@ -106,10 +104,4 @@ Implementaría un sistema de validación con tres resultados:
 - Corregible: existe una sugerencia de normalización.
 - Rechazado: requiere intervención humana.
 
-Esto es particularmente interesante porque combina automatización con supervisión humana.
-
-### Mi veredicto:
-
-Es el proyecto que mejor demuestra pensamiento de ingeniería de software, manejo de datos, reglas de negocio y prevención de errores.
-
-Además, tiene un potencial de reutilización enorme: puedes adaptar el motor de validación a proveedores, inventarios, clientes, facturación y otros procesos.
+Esto es lo interesante porque combina automatización con supervisión humana.

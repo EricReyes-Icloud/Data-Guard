@@ -2,12 +2,6 @@
 
 Mapa de la estructura aprobada en `design.md` §7, explicado módulo por módulo: qué contiene cada archivo, cuál es su responsabilidad dentro del sistema y cómo se relaciona con el resto.
 
-## Lectura previa para quien viene de JavaScript
-
-- `pyproject.toml` ≈ `package.json` (dependencias, metadata, entry point).
-- Cada `.py` ≈ un módulo ESM. `import` cumple el mismo rol que `import`, pero sin bundler.
-- `__init__.py` es lo que convierte la carpeta en un paquete importable (`from dataguard import engine`). En JS eso lo resuelve el `package.json`; en Python hace falta el archivo.
-- El layout `src/` mantiene el código en `src/dataguard/` para que los tests importen el paquete **instalado** y no un archivo suelto del directorio de trabajo.
 
 ## El flujo del pipeline
 
