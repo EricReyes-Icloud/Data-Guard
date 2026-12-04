@@ -1,12 +1,12 @@
 ![DataGuard](imgs/Miniatura_DataGuard.png)
 
-# DataGuard — validación de listas de precios antes de importarlas
+## DataGuard — validación de listas de precios antes de importarlas
 
 DataGuard valida con reglas de negocio la lista de precios que envía un proveedor **antes** de importarla al sistema de la PYME. Separa lo que se puede importar, lo que necesita decisión humana y lo que se devuelve al proveedor, con el motivo de cada fila. El archivo original nunca se modifica.
 
 ---
 
-## Qué problema resuelve
+### Qué problema resuelve
 
 | Situación en el Excel del proveedor | Qué hace DataGuard | Resultado |
 |---|---|---|
@@ -16,17 +16,17 @@ DataGuard valida con reglas de negocio la lista de precios que envía un proveed
 | Fila exactamente duplicada | La descarta antes de validar | Conteo en el resumen y registro en la devolución |
 | Un mismo producto con precios distintos | Marca conflicto crítico | Bloquea las filas implicadas; no se resuelve solo |
 
-## Entradas
+### Entradas
 
-### Excel del proveedor
+#### Excel del proveedor
 
 Una lista de precios con tres columnas mapeadas en el YAML: `productos`, `categoria` y `precio`. La configuración define la hoja (`sheet`) y la fila de encabezado (`header_row`), porque los archivos reales suelen traer títulos en las primeras filas. Toda celda se lee como texto; los tipos se interpretan de forma explícita.
 
-### Catálogo de la PYME
+#### Catálogo de la PYME
 
 Es la fuente de verdad para las categorías. DataGuard solo lo lee: el ciclo de vida del catálogo perteneciente al sistema de la PYME. Los alias son equivalencias curadas por personas, no correcciones automáticas.
 
-### Configuración del proveedor
+#### Configuración del proveedor
 
 Un YAML por proveedor define el mapeo de columnas, el locale, el catálogo y las reglas activas:
 
@@ -54,7 +54,7 @@ reglas_activas:
   - PRICE_CONFLICT
 ```
 
-## Qué entrega
+### Qué entrega
 
 El nombre de cada archivo usa el del Excel de entrada sin extensión, con los espacios reemplazados por guiones bajos.
 
@@ -67,7 +67,7 @@ El nombre de cada archivo usa el del Excel de entrada sin extensión, con los es
 
 No existe un archivo separado de descartados: los duplicados se publican en la hoja de devolución con la regla `DUPLICATE_ROW`.
 
-## Decisiones, no auto-correcciones
+### Decisiones, no auto-correcciones
 
 | Estado | Significado | Dónde aparece |
 |---|---|---|
@@ -79,7 +79,7 @@ La categoría del proveedor se resuelve en esta escalera: normalización determi
 
 La higiene (espacios, mayúsculas, acentos, puntuación y valores como `N/A` o `-`) se aplica y se deja trazada en `higiene`. No se cuenta como error.
 
-## Reglas activas
+### Reglas activas
 
 | ID | Campo | Severidad | Efecto |
 |---|---|---|---|
@@ -91,24 +91,24 @@ La higiene (espacios, mayúsculas, acentos, puntuación y valores como `N/A` o `
 | `DUPLICATE_ROW` | fila | WARNING | Descarta la fila exactamente duplicada y la reporta |
 | `PRICE_CONFLICT` | fila | CRITICAL | Bloquea cuando un mismo producto normalizado tiene precios distintos |
 
-## Contrato para sistemas
+### Contrato para sistemas
 
 El Excel es la interfaz para personas; el JSON y el CSV son el contrato para sistemas. Ambos publican las mismas columnas: `fila`, `estado`, `descartada`, `producto`, `categoria`, `categoria_original`, `precio`, `higiene`, `campo`, `regla_id`, `severidad`, `valor_original`, `valor_sugerido`, `score` y `candidatos`.
 
 En el JSON, una fila conserva sus hallazgos anidados. En el CSV, cada hallazgo ocupa una fila y el resultado es determinista: dos corridas sobre el mismo archivo producen bytes idénticos.
 
-## Límites conocidos
+### Límites conocidos
 
 - Bajo el locale `es_AR`, un precio numérico de Excel como `1234.56` llega como texto y se rechaza por agrupación de miles inválida. El formato esperado es `1.234,56`.
 - Una fórmula sin recalcular se detecta y se avisa en `avisos_lectura`; no se presenta como un precio confiable.
 - Un archivo inexistente o una regla desconocida termina con error; `--proveedor` es obligatorio.
 - Fuera de alcance: duplicados semánticos, coincidencia difusa de nombres de producto, base de datos, interfaz gráfica y gestión del catálogo dentro de DataGuard.
 
-## Calidad verificada
+### Calidad verificada
 
 La suite cubre 36 pruebas, incluye verificación de la idempotencia de la normalización y goldens de extremo a extremo. Los archivos JSON y CSV generados desde la misma entrada son byte-idénticos entre corridas consecutivas.
 
-## Mapa y siguiente paso
+### Mapa y siguiente paso
 
 - `docs/design.md`: decisiones cerradas, modelo de dominio y contrato de reglas.
 - `docs/arquitectura.md`: responsabilidad de cada módulo y sentido de las dependencias.
@@ -116,6 +116,6 @@ La suite cubre 36 pruebas, incluye verificación de la idempotencia de la normal
 
 El siguiente paso del producto es el MVP1: una CLI terminal más visual para ejecutar la validación y revisar los hallazgos sin leer archivos a mano.
 
-## Autor
+### Autor
 
 Desarrollado por **Eric Reyes**.
