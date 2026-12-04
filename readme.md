@@ -111,7 +111,7 @@ La suite cubre 36 pruebas, incluye verificación de la idempotencia de la normal
 ### Mapa y siguiente paso
 
 - `docs/design.md`: decisiones cerradas, modelo de dominio y contrato de reglas.
-- `docs/arquitectura.md`: responsabilidad de cada módulo y sentido de las dependencias.
+- `docs/architecture.md`: responsabilidad de cada módulo y sentido de las dependencias.
 - `docs/summary.md`: análisis original del problema.
 
 El siguiente paso del producto es el MVP1: una CLI terminal más visual para ejecutar la validación y revisar los hallazgos sin leer archivos a mano.
